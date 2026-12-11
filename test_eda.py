@@ -103,7 +103,7 @@ def main():
     test_filter_combine()
     test_add_gsis_id()
     test_add_rookie_stats()
-    print("All tests passes!")
+    print("All EDA tests passed!")
 
 
 if __name__ == '__main__':

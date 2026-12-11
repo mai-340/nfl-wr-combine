@@ -1,3 +1,14 @@
+"""
+Name: Denny Nguyen, Gia-Hao Mai, Jacob So
+CSE 163
+NFL WR Combine Analysus
+
+Loads, filters, and merges the nflverse combine, draft pick, and regular
+season player stats datasets into one row per drafted WR with their
+combine metrics and rookie season fantasy PPR points. Running this
+prints the explorato data analysis and saves EDA plots
+"""
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -79,25 +90,29 @@ def create_plots(wr: pd.DataFrame) -> None:
     plt.title('Draft Overall vs. Rookie Fantasy Points (PPR)')
     plt.xlabel('Draft Overall')
     plt.ylabel('Rookie Fantasy Points (PPR)')
-    plt.savefig('plots/draft_ovr_vs_fantasy_points.png')
+    plt.savefig('plots/draft_ovr_vs_fantasy_points.png', bbox_inches='tight')
+    plt.close()
 
     sns.relplot(data=wr, x='forty', y='fantasy_points_ppr')
     plt.title('40 Yard Dash vs. Rookie Fantasy Points (PPR)')
     plt.xlabel('40 Yard Dash (seconds)')
     plt.ylabel('Rookie Fantasy Points (PPR)')
-    plt.savefig('plots/forty_vs_fantasy_points.png')
+    plt.savefig('plots/forty_vs_fantasy_points.png', bbox_inches='tight')
+    plt.close()
 
     sns.relplot(data=wr, x='forty', y='draft_ovr')
     plt.title('40 Yard Dash vs. Draft Overall')
     plt.xlabel('40 Yard Dash (seconds)')
     plt.ylabel('Draft Overall')
-    plt.savefig('plots/forty_vs_draft_ovr.png')
+    plt.savefig('plots/forty_vs_draft_ovr.png', bbox_inches='tight')
+    plt.close()
 
     sns.relplot(data=wr, x='vertical', y='fantasy_points_ppr')
     plt.title('Vertical Jump vs. Rookie Fantasy Points (PPR)')
     plt.xlabel('Vertical Jump (inches)')
     plt.ylabel('Rookie Fantasy Points (PPR)')
-    plt.savefig('plots/vertical_vs_fantasy_points.png')
+    plt.savefig('plots/vertical_vs_fantasy_points.png', bbox_inches='tight')
+    plt.close()
 
 
 def seven_number_summary(wr: pd.DataFrame) -> None:
@@ -125,8 +140,8 @@ def categorical_summary(wr: pd.DataFrame) -> None:
 
 def main():
     """
-    Loads the combine, draft pick, and player stats datasets
-    and prints their sizes and column names.
+    Loads filters and merges the combine, draft pick, and player
+    stats datasets and prints their sizes and column names.
     """
     combine = pd.read_csv('data/combine.csv')
     draft = pd.read_csv('data/draft_picks.csv')
